@@ -1,0 +1,669 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nasalux — Owner Order Confirmation Console</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/shopify.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+    <header class="nav">
+      <div class="brand"><b><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 18V6l14 12V6 M10 5l4 4 M10 15l4 4"/></svg></b>Nasalux</div>
+      <span class="owner">Owner dashboard</span>
+      <span id="modeBadge" class="badge badge-mode">…</span>
+      <span id="realtimePill" class="realtime-pill" title="Real-time update transport">
+        <span id="realtimeDot" class="status-dot"></span>
+        <span id="realtimeText">Connecting</span>
+      </span>
+      <span class="spacer"></span>
+      <span class="clock"><time id="istClock"></time> IST</span>
+      <button id="openAlertsBtn" class="nav-btn" aria-label="Alerts and mailbox"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 10a7 7 0 0114 0q0 5 2 7H3q2-2 2-7 M10 20q2 2 4 0"/></svg><span id="openAlertsBadge">0</span></button>
+      <details class="settings">
+        <summary aria-label="Dashboard settings"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h3m6 0h9M3 17h9m6 0h3M6 7a3 3 0 106 0 3 3 0 10-6 0M12 17a3 3 0 106 0 3 3 0 10-6 0"/></svg></summary>
+        <div class="card settings-body">
+          <strong>Dashboard settings</strong>
+          <div id="healthPill"><span class="status-dot" id="healthDot"></span> <span id="healthText">Connecting…</span></div>
+          <div id="realtimeSettingsInfo" class="hint-text">Stream: Connecting…</div>
+          <div id="integrationStatusPill"><span id="integrationStatusText"></span></div>
+          <button id="hermesToggleBtn" class="btn btn-ghost">Hermes AI</button>
+          <button id="backupDbBtn" class="btn btn-ghost">Backup DB</button>
+          <button id="logoutBtn" class="btn btn-danger-outline hidden">Logout</button>
+        </div>
+      </details>
+    </header>
+    <main class="main-container">
+      <div class="page-heading">
+        <h1>Orders</h1>
+        <a href="/staging" class="btn btn-ghost hidden" id="stagingLink">Test orders</a>
+        <button id="toggleSimDrawerBtn" class="btn btn-ghost" aria-expanded="false" aria-controls="simulatorPanel"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 3h8M10 3v7L4 20q0 1 1 1h14q1 0 1-1l-6-10V3M8 14h8"/></svg>Simulator</button>
+        <button id="toggleCreateBtn" aria-haspopup="dialog" aria-controls="createOrderSection" class="btn btn-primary"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg>Test order</button>
+      </div>
+      <details id="shopifyOrders" class="card reply-inbox hidden">
+        <summary>Shopify orders <span id="shopifyState" aria-live="polite">Checking</span></summary>
+        <div class="shopify-tools">
+          <p id="shopifyInfo"></p>
+          <strong>Shopify read only</strong>
+        </div>
+        <div class="shopify-tools shopify-period">
+          <label>Order date
+            <select id="shopifyPeriod">
+              <option value="today">Today</option>
+              <option value="yesterday">Yesterday</option>
+              <option value="last7" selected>Last 7 days</option>
+            </select>
+          </label>
+          <span id="shopifyDates"></span>
+        </div>
+        <div id="shopifyCounts" aria-live="polite"></div>
+        <p id="shopifyAutomation" class="muted-text" hidden></p>
+        <section id="codControl" hidden aria-label="Customer WhatsApp automation">
+          <div class="shopify-tools">
+            <strong>WhatsApp confirmations</strong>
+            <span id="codStatus" role="status"></span>
+            <button type="button" id="codToggle" class="btn btn-primary btn-sm" disabled>Turn on</button>
+          </div>
+          <p>New unpaid, unfulfilled COD orders with a verified phone and WhatsApp consent only. Held orders wait for release. No reply triggers reminders at 2 and 4 hours. Meta charges may apply.</p>
+          <small id="codNote"></small>
+          <small id="codError" role="alert"></small>
+        </section>
+        <section id="codDryRun" aria-label="WhatsApp COD dry run" hidden>
+          <div class="shopify-tools">
+            <strong>WhatsApp COD · Dry run</strong>
+          <span>Preview only</span>
+          </div>
+          <p id="drySummary"></p>
+          <div class="shopify-tools">
+            <label>Preview <select id="dryOrder"></select></label>
+            <label>Simulate reply
+              <select id="dryReply">
+                <option value="none">No reply</option>
+                <option value="confirm">Confirm</option>
+                <option value="help">Need help</option>
+                <option value="cancel">Cancel request</option>
+              </select>
+            </label>
+          </div>
+          <p id="dryMessage"></p>
+          <div id="dryResult" aria-live="polite"></div>
+          <small>Simulation only. Finding a phone does not verify WhatsApp permission. Replies here never change an order.</small>
+        </section>
+        <p id="shopifyNote">Includes cancelled orders. Excludes Shopify test orders. The preview is a simulation. See the dashboard for actual messages.</p>
+        <div class="shopify-list" hidden>
+          <table aria-label="Shopify orders by placement date">
+            <thead><tr><th>Order</th><th>Placed (IST)</th><th>Payment</th><th>Fulfillment</th><th>WhatsApp check</th><th>WhatsApp status</th><th>Total</th></tr></thead>
+            <tbody id="shopifyRows"></tbody>
+          </table>
+        </div>
+        <div id="shopifyPages" class="shopify-tools hidden">
+          <button type="button" class="btn btn-ghost btn-sm" id="shopifyPrev">Previous</button>
+          <small id="shopifyPage"></small>
+          <button type="button" class="btn btn-ghost btn-sm" id="shopifyNext">Next</button>
+        </div>
+      </details>
+      <details id="replyInbox" class="card reply-inbox">
+        <summary>WhatsApp Inbox <span id="inboxCount" aria-live="polite">…</span></summary>
+        <p class="hint-text">Select the matching order for each reply. Only orders with the same phone number are listed.</p>
+        <div id="inboxItems"></div>
+      </details>
+        <!-- Demo clock and simulator -->
+        <section id="simulatorPanel" class="simulator-drawer card hidden" aria-label="Demo Simulator Controls">
+          <div id="demoClockBar" class="demo-clock-bar">
+            <div class="demo-clock-info">
+              <span class="demo-clock-title">Demo Clock</span>
+              <span id="demoClockModeBadge" class="badge badge-mode">REAL</span>
+              <time id="demoClockIst" class="mono demo-clock-time">—</time>
+              <span id="demoTickSummary" class="hint-text"></span>
+            </div>
+            <div class="demo-clock-actions">
+              <button type="button" class="btn btn-ghost btn-sm demo-advance-btn" data-hours="1">+1h</button>
+              <button type="button" class="btn btn-ghost btn-sm demo-advance-btn" data-hours="2">+2h</button>
+              <button type="button" class="btn btn-ghost btn-sm demo-advance-btn" data-hours="24">+24h</button>
+              <button type="button" id="resetClockBtn" class="btn btn-ghost btn-sm">Reset Clock</button>
+              <button type="button" id="runTickBtn" class="btn btn-secondary btn-sm">Run Tick</button>
+            </div>
+          </div>
+
+        </section>
+        <dialog id="createOrderSection" class="drawer create-panel" aria-label="Create Test Order">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Create Test Order</h2>
+                <p class="card-subtitle">Creates a new order and sends the initial simulated WhatsApp confirmation prompt.</p>
+              </div>
+              <button type="button" id="closeCreateBtn" class="btn btn-ghost btn-sm" aria-label="Close create order form">
+                Close
+              </button>
+            </div>
+
+            <form id="createOrderForm" class="create-form">
+              <div class="form-grid">
+                <div class="field">
+                  <label for="customerNameInput">Customer Name <span class="req">*</span></label>
+                  <input
+                    id="customerNameInput"
+                    name="customerName"
+                    type="text"
+                    required
+                    placeholder="Aarav Sharma"
+                    value="Aarav Sharma"
+                  />
+                </div>
+
+                <div class="field">
+                  <label for="phoneInput">Phone (optional)</label>
+                  <input
+                    id="phoneInput"
+                    name="phone"
+                    type="tel"
+                    placeholder="+919876543210 (blank tests missing #)"
+                    value="+919876543210"
+                  />
+                </div>
+
+                <div class="field">
+                  <label for="paymentMethodSelect">Payment Method <span class="req">*</span></label>
+                  <select id="paymentMethodSelect" name="paymentMethod">
+                    <option value="COD" selected>COD (Cash on Delivery)</option>
+                    <option value="PREPAID">PREPAID</option>
+                  </select>
+                </div>
+
+                <div class="field">
+                  <label for="orderNumberInput">Order # (optional)</label>
+                  <input
+                    id="orderNumberInput"
+                    name="orderNumber"
+                    type="text"
+                    placeholder="Auto-generated if blank"
+                  />
+                </div>
+
+                <div class="field field-checkbox">
+                  <label class="checkbox-label" for="whatsappOptInCheckbox">
+                    <input id="whatsappOptInCheckbox" name="whatsappOptIn" type="checkbox" checked />
+                    <span>WhatsApp Opt-In</span>
+                  </label>
+                  <span class="hint-text">Uncheck to test missing permission</span>
+                </div>
+              </div>
+
+              <div class="form-grid form-grid-item">
+                <div class="field field-wide">
+                  <label for="itemTitleInput">Product / Item Title <span class="req">*</span></label>
+                  <input
+                    id="itemTitleInput"
+                    name="itemTitle"
+                    type="text"
+                    required
+                    placeholder="Nasalux Magnetic Nasal Strips (30 Pack)"
+                    value="Nasalux Magnetic Nasal Strips (30 Pack)"
+                  />
+                </div>
+
+                <div class="field">
+                  <label for="itemQtyInput">Qty <span class="req">*</span></label>
+                  <input
+                    id="itemQtyInput"
+                    name="itemQty"
+                    type="number"
+                    min="1"
+                    step="1"
+                    required
+                    value="1"
+                  />
+                </div>
+
+                <div class="field">
+                  <label for="itemPriceInput">Unit Price (₹) <span class="req">*</span></label>
+                  <input
+                    id="itemPriceInput"
+                    name="itemPriceInr"
+                    type="number"
+                    min="1"
+                    step="1"
+                    required
+                    value="799"
+                  />
+                </div>
+
+                <div class="field">
+                  <label for="amountInrInput">Total Amount (₹) <span class="req">*</span></label>
+                  <input
+                    id="amountInrInput"
+                    name="amountInr"
+                    type="number"
+                    min="1"
+                    step="1"
+                    required
+                    value="799"
+                  />
+                </div>
+              </div>
+
+              <div class="form-actions">
+                <div id="createOrderError" class="inline-error hidden" role="alert"></div>
+                <div class="form-actions-right">
+                  <button type="button" id="presetCodBtn" class="btn btn-ghost btn-sm">Preset: COD</button>
+                  <button type="button" id="presetPrepaidBtn" class="btn btn-ghost btn-sm">Preset: Prepaid</button>
+                  <button type="submit" id="submitOrderBtn" class="btn btn-primary">
+                    Create order &amp; simulate WhatsApp
+                  </button>
+                </div>
+              </div>
+            </form>
+        </dialog>
+
+      <section class="queue-bar" aria-label="Order queues">
+        <div class="tiles">
+          <button class="queue-tab card" data-queue="needs_action" aria-pressed="false">
+            <i><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 8v5m0 3v.2M3 21q-2 0-1-2L11 3q1-2 2 0l9 16q1 2-1 2Z"/></svg></i><strong id="count-needs_action">0</strong>
+            <span>Needs Action</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></svg>
+          </button>
+          <button class="queue-tab card" data-queue="awaiting" aria-pressed="false">
+            <i><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 7v5l3 2M2 12a10 10 0 1020 0 10 10 0 10-20 0"/></svg></i><strong id="count-awaiting">0</strong>
+            <span>Awaiting Confirmation</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></svg>
+          </button>
+          <button class="queue-tab card" data-queue="confirmed" aria-pressed="false">
+            <i><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></i><strong id="count-confirmed">0</strong>
+            <span>Confirmed</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></svg>
+          </button>
+          <button class="queue-tab card" data-queue="on_hold" aria-pressed="false">
+            <i><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></svg></i><strong id="count-on_hold">0</strong>
+            <span>On Hold</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></svg>
+          </button>
+          <button class="queue-tab card" data-queue="customer_support" aria-pressed="false">
+            <i><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a8 8 0 01-8 8H5l-2 2 1-5a8 8 0 1117-5Z"/></svg></i><strong id="count-customer_support">0</strong>
+            <span>Customer Support</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></svg>
+          </button>
+        </div>
+        <div class="list-pane card">
+          <div class="tools">
+            <h2 id="listHeading">All Orders</h2><span id="listCountLabel" aria-live="polite"></span>
+            <button class="queue-tab reset" data-queue="all">All Orders <span id="count-all"></span></button>
+            <div class="lookup"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 10a7 7 0 1014 0 7 7 0 10-14 0M15 15l6 6"/></svg>
+              <input id="searchInput" type="search" placeholder="Search order, name or phone" aria-label="Search orders">
+              <button id="clearSearchBtn" class="hidden" aria-label="Clear search">×</button>
+            </div>
+            <button id="refreshBtn" class="btn btn-ghost" aria-label="Refresh orders" title="Refresh orders"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 4v6h-6M3 20v-6h6M21 10a9 9 0 00-17-2M3 14a9 9 0 0017 2"/></svg></button>
+          </div>
+          <div class="columns headings"><span>Order</span><span>Customer</span><span>Amount</span><span>Confirmation</span><span>Next action</span></div>
+          <div id="orderList">Loading orders…</div>
+        </div>
+      </section>
+      <dialog class="drawer" id="detailPane" aria-label="Order details">
+        <div class="drawer-head">
+          <strong id="mobileDetailOrderNum"></strong>
+          <button id="backToListBtn" class="btn btn-ghost" aria-label="Close order">×</button>
+        </div>
+        <div id="detailEmpty">Loading order…</div>
+            <div id="detailContent" class="detail-content hidden">
+              <!-- Order Header & Shopify Link -->
+              <div class="detail-header">
+                <div class="detail-header-top">
+                  <div class="detail-title-row">
+                    <h2 id="detailOrderNumber" class="mono detail-order-num">#NSX-0000</h2>
+                    <span id="detailPaymentBadge" class="badge">COD</span>
+                    <span id="detailSourceBadge" class="badge hidden"></span>
+                    <span id="detailAmount" class="detail-amount">₹0</span>
+                  </div>
+                  <div class="detail-header-links">
+                    <a
+                      id="shopifyOrderLink"
+                      href="#"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="btn btn-ghost btn-sm"
+                    >
+                      Open Shopify Order ↗
+                    </a>
+                  </div>
+                </div>
+                <div class="detail-customer-row">
+                  <span id="detailCustomerName" class="customer-name">—</span>
+                  <span class="sep">•</span>
+                  <span id="detailCustomerPhone" class="mono">—</span>
+                  <span class="sep">•</span>
+                  <span id="detailCreatedAt" class="muted-text">—</span>
+                </div>
+              </div>
+
+              <!-- Needs Action Alert -->
+              <div id="needsActionBanner" class="alert-banner hidden" role="status">
+                <strong>Needs Your Action:</strong>
+                <span id="needsActionReason">Customer requested help.</span>
+              </div>
+
+              <!-- WhatsApp chat -->
+              <div class="section-block">
+                <div class="section-header-row">
+                  <h3 class="section-title">WhatsApp chat</h3>
+                  <span class="hint-text">Messages and delivery status</span>
+                </div>
+                <div class="wa-shell">
+                  <div class="wa-header">
+                    <div class="wa-avatar" aria-hidden="true">N</div>
+                    <div>
+                      <div class="wa-contact">Nasalux Official <span class="wa-verified">WHATSAPP</span></div>
+                      <div class="wa-sub" id="waThreadPhone">Customer: —</div>
+                    </div>
+                  </div>
+                  <div id="waMessages" class="wa-messages"></div>
+                </div>
+                <!-- Reply to Customer -->
+                <form id="ownerReplyForm" class="owner-action-card">
+                  <label for="ownerReplyInput" class="owner-card-title">Reply to Customer (WhatsApp)</label>
+                  <textarea
+                    id="ownerReplyInput"
+                    maxlength="4096"
+                    required
+                    aria-describedby="ownerReplyHint"
+                    rows="2"
+                    placeholder="Write a helpful WhatsApp reply to the customer…"
+                  ></textarea>
+                  <span id="ownerReplyHint" class="hint-text" role="status"></span>
+                  <div class="owner-card-footer">
+                    <label class="checkbox-label compact">
+                      <input id="ownerReplyResolveCheckbox" type="checkbox" />
+                      <span>Resolve action flag</span>
+                    </label>
+                    <button type="submit" id="ownerReplySubmitBtn" class="btn btn-primary btn-sm">
+                      Send Reply
+                    </button>
+                  </div>
+                </form>
+                <section id="conversationActions" class="chat-actions hidden" aria-label="Conversation actions">
+                  <div class="chat-actions-top">
+                    <strong id="chatState" role="status"></strong>
+                    <span id="chatActionHint" class="hint-text"></span>
+                  </div>
+                  <div id="chatButtons" class="chat-buttons">
+                    <button type="button" class="btn btn-primary btn-sm" data-decision="confirm">Confirm Order</button>
+                    <button type="button" class="btn btn-danger-outline btn-sm" data-decision="cancel">Cancel Order</button>
+                    <button type="button" class="btn btn-ghost btn-sm" data-decision="end">End Conversation</button>
+                  </div>
+                  <div id="chatReview" class="hidden" aria-live="polite">
+                    <strong id="chatQuestion"></strong>
+                    <p id="chatImpact"></p>
+                    <div class="chat-buttons">
+                      <button type="button" class="btn btn-ghost btn-sm" id="chatBack">Go back</button>
+                      <button type="button" class="btn btn-primary btn-sm" id="chatApply"></button>
+                    </div>
+                  </div>
+                </section>
+                <div id="waActionFeedback" class="action-feedback hidden" role="status"></div>
+              </div>
+
+              <section>
+                <div class="section-header-row"><h3 class="section-title">Reminder timeline</h3><span id="reminderState"></span></div>
+                <ol id="reminderSteps"></ol>
+              </section>
+              <!-- Confirmation Status & WhatsApp Delivery Summary -->
+              <div class="status-split-grid">
+                <div class="status-card">
+                  <div class="status-card-label">Customer Confirmation</div>
+                  <div class="status-card-value-row">
+                    <span id="detailConfirmationStatus" class="status-pill">—</span>
+                    <span id="detailAttempts" class="attempts-pill mono">0/3 attempts</span>
+                  </div>
+                  <dl class="meta-dl">
+                    <div>
+                      <dt>Confirmation Source</dt>
+                      <dd id="detailConfirmationSource">—</dd>
+                    </div>
+                    <div>
+                      <dt>Confirmation Note</dt>
+                      <dd id="detailConfirmationNote">—</dd>
+                    </div>
+                    <div>
+                      <dt>Last Delivery / Read</dt>
+                      <dd id="detailDeliveryRead">—</dd>
+                    </div>
+                    <div>
+                      <dt>Next Action</dt>
+                      <dd id="detailNextAction">—</dd>
+                    </div>
+                    <div>
+                      <dt>WhatsApp Opt-In</dt>
+                      <dd id="detailWhatsappOptIn">—</dd>
+                    </div>
+                  </dl>
+                </div>
+              </div>
+
+              <!-- Items Summary -->
+              <div class="section-block">
+                <h3 class="section-title">Order Items</h3>
+                <div id="detailItemsList" class="items-list"></div>
+              </div>
+
+              <!-- Owner Actions Panel -->
+              <div class="section-block owner-actions-panel">
+                <div class="section-header-row">
+                  <h3 class="section-title">Owner Actions</h3>
+                  <span class="hint-text">Daily workflow actions (no WhatsApp message sent except Owner Reply)</span>
+                </div>
+
+                <div class="ops-actions">
+                  <button type="button" id="toggleRemindersBtn" class="btn btn-ghost">
+                    Pause Reminders
+                  </button>
+                  <button type="button" id="cancelOrderBtn" class="btn btn-danger-outline">
+                    Cancel Order
+                  </button>
+                </div>
+
+                <!-- Optional Hermes Assistant (Owner Review Only) -->
+                <div id="hermesAssistantCard" class="hermes-card hidden" aria-label="Hermes Assistant">
+                  <div class="hermes-card-head">
+                    <div class="hermes-title-row">
+                      <span class="hermes-title">Hermes Assistant (Owner Review Only)</span>
+                      <span id="hermesIntentBadge" class="badge badge-hermes-intent">UNCLEAR</span>
+                      <span id="hermesLanguageBadge" class="badge badge-hermes-lang">en</span>
+                      <span id="hermesModeBadge" class="badge badge-hermes-mode">Rule Fallback</span>
+                    </div>
+                    <span class="hint-text">Suggestion only — never auto-confirms or auto-sends</span>
+                  </div>
+
+                  <div class="hermes-grid">
+                    <div class="hermes-row">
+                      <span class="hermes-label">Original customer text:</span>
+                      <blockquote id="hermesOriginalText" class="hermes-quote">—</blockquote>
+                    </div>
+                    <div class="hermes-row">
+                      <span class="hermes-label">Summary:</span>
+                      <span id="hermesSummaryText" class="hermes-summary">—</span>
+                    </div>
+                    <div class="hermes-row hermes-draft-row">
+                      <span class="hermes-label">Drafted Reply (customer language):</span>
+                      <div class="hermes-draft-box">
+                        <p id="hermesDraftText" class="hermes-draft-text">—</p>
+                        <button type="button" id="copyHermesDraftBtn" class="btn btn-primary btn-sm">
+                          Copy Draft to Reply Box
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="owner-forms-grid">
+                  <!-- Record Phone Confirmation -->
+                  <form id="phoneConfirmForm" class="owner-action-card">
+                    <label for="phoneConfirmNoteInput" class="owner-card-title">Record Phone Confirmation (Manual)</label>
+                    <input
+                      id="phoneConfirmNoteInput"
+                      type="text"
+                      required
+                      placeholder="Required note (e.g. Confirmed on call with customer)"
+                    />
+                    <div class="owner-card-footer">
+                      <span class="hint-text">Marks Phone Confirmed (Manual)</span>
+                      <button type="submit" id="phoneConfirmSubmitBtn" class="btn btn-secondary btn-sm">
+                        Confirm via Phone
+                      </button>
+                    </div>
+                  </form>
+
+                  <!-- Mark Action Resolved -->
+                  <form id="resolveActionForm" class="owner-action-card">
+                    <label for="resolveActionNoteInput" class="owner-card-title">Mark Action Resolved</label>
+                    <input
+                      id="resolveActionNoteInput"
+                      type="text"
+                      required
+                      placeholder="Resolution note (e.g. Updated shipping address in Shopify)"
+                    />
+                    <div class="owner-card-footer">
+                      <span class="hint-text">Clears Needs Action without changing confirmation</span>
+                      <button type="submit" id="resolveActionSubmitBtn" class="btn btn-ghost btn-sm">
+                        Mark Resolved
+                      </button>
+                    </div>
+                  </form>
+                </div>
+
+                <div id="opsFeedback" class="action-feedback hidden" role="status"></div>
+              </div>
+
+              <!-- Collapsible Simulator Tools (keeps daily owner workflow uncluttered) -->
+              <details class="sim-foldout">
+                <summary class="sim-foldout-summary">
+                  Demo Simulator Tools (Customer Reply &amp; Delivery Status)
+                </summary>
+                <div class="sim-foldout-body">
+                  <form id="waReplyForm" class="wa-reply-box">
+                    <div class="wa-reply-row">
+                      <input
+                        id="waReplyInput"
+                        type="text"
+                        placeholder="Simulate customer reply (e.g. &quot;haan, par address change karna hai&quot;, &quot;stop&quot;, &quot;cancel please&quot;)"
+                        aria-label="Customer reply text"
+                      />
+                      <button type="submit" id="sendReplyBtn" class="btn btn-primary btn-sm">
+                        Send Customer Reply
+                      </button>
+                    </div>
+                    <label class="checkbox-label wa-reply-bind">
+                      <input id="waReplyBindOrderCheckbox" type="checkbox" checked />
+                      <span>Include orderId in reply (uncheck to test multi-order ambiguity for same phone)</span>
+                    </label>
+                  </form>
+                </div>
+              </details>
+
+              <!-- Per-order Latency Diagnostics -->
+              <details id="orderDiagnosticsFoldout" class="sim-foldout">
+                <summary class="sim-foldout-summary">
+                  Latency &amp; Delivery Diagnostics
+                </summary>
+                <div id="orderDiagnosticsBody" class="sim-foldout-body">
+                  <div class="hint-text">No latency diagnostics recorded for this order yet.</div>
+                </div>
+              </details>
+
+              <!-- Persistent Event Timeline -->
+              <div class="section-block">
+                <div class="section-header-row">
+                  <h3 class="section-title">Event Timeline</h3>
+                  <span id="timelineCount" class="hint-text">0 events</span>
+                </div>
+                <ol id="timelineList" class="timeline-list"></ol>
+              </div>
+            </div>
+      </dialog>
+
+      <!-- Global Performance & Queue Diagnostics -->
+      <details id="perfDiagnosticsFoldout" class="card perf-diagnostics">
+        <summary class="perf-summary">
+          <span>Performance &amp; Queue Diagnostics</span>
+          <span id="perfSummaryBadge" class="hint-text">Loading…</span>
+        </summary>
+        <div class="perf-body">
+          <div class="perf-actions-row">
+            <span id="perfUpdatedAt" class="hint-text mono">—</span>
+            <button type="button" id="refreshPerfBtn" class="btn btn-ghost btn-xs">Refresh Diagnostics</button>
+          </div>
+          <div id="perfGrid" class="perf-grid"></div>
+          <div id="perfRecentTraces" class="perf-traces"></div>
+        </div>
+      </details>
+      </main>
+    </div>
+
+    <!-- Alerts & Local Mailbox Modal -->
+    <div id="alertsMailboxModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-card card">
+        <div class="modal-header">
+          <div>
+            <h2 id="modalTitle" class="card-title">Owner Alerts &amp; Local Mailbox</h2>
+            <p class="card-subtitle" id="mailboxDirSubtitle">Owner alerts and local test email captures</p>
+          </div>
+          <div class="modal-header-actions">
+            <button type="button" id="refreshAlertsMailboxBtn" class="btn btn-ghost btn-sm">Refresh</button>
+            <button type="button" id="closeAlertsModalBtn" class="btn btn-ghost btn-sm">Close</button>
+          </div>
+        </div>
+
+        <div class="modal-tabs" role="tablist">
+          <button type="button" class="modal-tab active" data-panel="alerts" role="tab" aria-selected="true">
+            Owner Alerts <span id="modalAlertsCount" class="tab-count">0</span>
+          </button>
+          <button type="button" class="modal-tab" data-panel="mailbox" role="tab" aria-selected="false">
+            Local Mailbox <span id="modalMailboxCount" class="tab-count">0</span>
+          </button>
+        </div>
+
+        <div class="modal-body">
+          <div id="alertsPanel" class="modal-panel">
+            <div id="alertsList" class="alerts-list"></div>
+          </div>
+          <div id="mailboxPanel" class="modal-panel hidden">
+            <div class="mailbox-toolbar">
+              <span class="hint-text" id="mailboxModeHint">MAILBOX_MODE=local</span>
+              <button type="button" id="clearMailboxBtn" class="btn btn-ghost btn-sm">Clear Mailbox</button>
+            </div>
+            <div id="mailboxList" class="mailbox-list"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Owner Login Overlay (shown when DASHBOARD_AUTH_ENABLED=true and unauthenticated) -->
+    <div id="loginOverlay" class="login-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+      <div class="login-card card">
+        <div class="login-brand">
+          <div class="brand-mark" aria-hidden="true">N</div>
+          <div>
+            <div class="brand-title-row">
+              <h2 id="loginTitle" class="brand-name">Nasalux Owner Login</h2>
+              <span id="loginModeBadge" class="badge badge-mode">LIVE</span>
+            </div>
+            <p class="brand-subtitle">Sign in to access order confirmations &amp; WhatsApp support</p>
+          </div>
+        </div>
+
+        <form id="loginForm" class="login-form">
+          <div class="field">
+            <label for="loginPasswordInput">Owner Password</label>
+            <input
+              id="loginPasswordInput"
+              name="password"
+              type="password"
+              autocomplete="current-password"
+              required
+              placeholder="Enter dashboard password"
+            />
+          </div>
+          <div id="loginError" class="inline-error hidden" role="alert"></div>
+          <button type="submit" id="loginSubmitBtn" class="btn btn-primary login-submit-btn">
+            Sign In
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

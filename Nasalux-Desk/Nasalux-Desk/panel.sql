@@ -1,0 +1,3 @@
+CREATE TABLE IF NOT EXISTS nx_panel_sessions (sid TEXT PRIMARY KEY, staff TEXT NOT NULL, generation TEXT NOT NULL, expires INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS nx_panel_cases (oid TEXT PRIMARY KEY, handled INTEGER NOT NULL, staff TEXT NOT NULL, last_in INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS nx_panel_passwords (staff TEXT PRIMARY KEY, generation TEXT NOT NULL, salt TEXT NOT NULL, verifier TEXT NOT NULL, revision TEXT NOT NULL);

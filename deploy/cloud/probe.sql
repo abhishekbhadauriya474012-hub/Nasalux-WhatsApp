@@ -1,0 +1,6 @@
+CREATE TABLE IF NOT EXISTS nx_meta_probe(
+  id INTEGER PRIMARY KEY CHECK(id=1),
+  ticket TEXT NOT NULL,
+  result TEXT NOT NULL,
+  checked INTEGER NOT NULL
+);

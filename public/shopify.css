@@ -1,0 +1,37 @@
+#shopifyOrders { background:var(--surface); }
+#shopifyOrders[data-sync=connected] summary span {color:var(--success);background:var(--success-soft)}
+#shopifyOrders[data-sync=error] summary span {color:var(--danger);background:var(--danger-soft)}
+#shopifyOrders .shopify-tools {display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap;font-size:13px}
+#shopifyOrders .shopify-tools strong {color:var(--primary);font-size:12px}
+#shopifyOrders .shopify-period {padding:10px 0;border-top:1px solid var(--border)}
+#shopifyOrders select {margin-left:6px;padding:7px 10px;font:inherit;color:var(--text);background:var(--surface);border:1px solid var(--border-strong);border-radius:8px;max-width:100%}
+#codDryRun {margin:4px 0 14px;padding:14px;background:var(--surface-subtle);border-radius:10px;border:1px solid var(--border);font-size:13px}
+#codDryRun .shopify-tools strong {font-size:14px}
+#codDryRun .shopify-tools span {font-weight:600;color:var(--warning)}
+#dryMessage {background:var(--wa-out);padding:10px 14px;border-radius:12px 12px 12px 2px;width:fit-content;overflow-wrap:anywhere}
+#dryResult {font-weight:600;margin-bottom:6px}
+#codDryRun small {color:var(--text-muted);font-size:12px}
+#shopifyOrders .preview-row td:nth-child(5) {color:var(--primary);font-weight:600}
+#codControl {border:1px solid var(--border-strong);border-radius:10px;padding:14px;margin:10px 0 14px;font-size:13px;line-height:1.5}
+#codControl .shopify-tools strong {font-size:15px;margin-right:auto}
+#codControl[hidden] {display:none}
+#codStatus {font-weight:700;color:var(--text-muted)}
+#codControl[data-enabled=true] {border-color:var(--success);background:var(--success-soft)}
+#codControl[data-enabled=true] #codStatus {color:var(--success)}
+#codControl small {display:block;font-size:12px}
+#codError {color:var(--danger)}
+#shopifyDates {color:var(--text-muted)}
+#shopifyCounts {display:flex;flex-wrap:wrap;gap:8px;font-size:13px;font-variant-numeric:tabular-nums}
+#shopifyCounts:not(:empty) {margin-bottom:10px}
+#shopifyCounts span {padding:6px 10px;background:var(--surface-subtle);border-radius:6px}
+#shopifyOrders #shopifyNote {margin:0 0 14px;font-size:13px;color:var(--text-muted);line-height:1.5}
+#shopifyOrders .shopify-list {overflow:auto;max-height:400px}
+#shopifyOrders table {border-collapse:collapse;width:100%;min-width:630px;text-align:left;white-space:nowrap;font-size:13px;font-variant-numeric:tabular-nums}
+#shopifyOrders th, #shopifyOrders td {padding:11px 10px;border-bottom:1px solid var(--border)}
+#shopifyOrders th {position:sticky;top:0;background:var(--surface-subtle);color:var(--text-muted);font-size:12px}
+#shopifyOrders td:first-child {font-weight:650}
+#shopifyOrders tr:hover td {background:var(--surface-subtle)}
+#shopifyOrders td:last-child, #shopifyOrders th:last-child {text-align:right}
+#shopifyOrders .shopify-cancelled td:first-child {color:var(--danger)}
+#shopifyOrders #shopifyPages {padding-top:12px}
+#shopifyOrders #shopifyPages.hidden {display:none}

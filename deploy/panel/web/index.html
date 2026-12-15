@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111f23"><title>Nasalux · Order desk</title>
+<link rel="icon" href="/mark.svg"><link rel="stylesheet" href="/style.css"><script src="/app.js" defer></script>
+</head>
+<body>
+<main id="auth">
+ <section class="welcome">
+  <div class="brand"><img src="/mark.svg" width="41" alt="">Nasalux</div>
+  <div><span class="eyebrow">Order desk &nbsp; / &nbsp; 3937</span><h1>Orders and chats.<br>One shared inbox.</h1></div>
+  <img class="art" src="/layers.svg" alt="">
+  <small>NASALUX &nbsp; / &nbsp; PRIVATE WORKSPACE</small>
+ </section>
+ <form id="login">
+  <img src="/mark.svg" width="42" alt=""><h2>Sign in to Nasalux</h2><p>Use your personal access key.</p>
+  <label>Account<select name="role" autocomplete="username"><option value="owner">Owner</option><option value="partner">Partner</option></select></label>
+  <label>Access key<input type="password" required name="key" placeholder="Paste your access key" autocomplete="current-password" maxlength="80"></label>
+  <button class="primary">Sign in <i data-icon="arrow"></i></button><div id="loginError" role="alert"></div>
+ </form>
+</main>
+<div id="desk" hidden>
+ <aside><div class="brand"><img src="/mark.svg" width="36" alt="">Nasalux</div>
+  <div class="eyebrow">Workspace</div>
+  <nav><button data-view="orders"><i data-icon="grid"></i>Orders</button><button data-view="inbox"><i data-icon="chat"></i>Inbox</button><button data-view="support"><i data-icon="help"></i>Needs action</button></nav>
+  <div class="asideFoot"><section class="channel"><i data-icon="phone"></i><div>WhatsApp<small>Sender · 3937</small></div></section>
+  <div class="user"><b id="initial"></b><div><strong id="who"></strong><small>Nasalux team</small></div><button class="icon" id="logout" title="Sign out" aria-label="Sign out"><i data-icon="exit"></i></button></div></div>
+ </aside>
+ <main id="workspace">
+  <header><div><div class="eyebrow" id="date"></div><h1 id="heading">Order overview</h1></div>
+   <div class="tools"><span id="sync" role="status"></span><button class="icon" id="refresh" aria-label="Refresh orders" title="Refresh orders"><i data-icon="refresh"></i></button></div>
+  </header>
+  <div id="warning" role="alert" hidden></div>
+  <section id="summary" aria-label="Order statistics"></section>
+  <section class="list">
+   <div class="toolbar"><div class="search"><i data-icon="search"></i><input id="search" aria-label="Search orders" type="search" placeholder="Search order, name or phone"></div>
+    <select id="period" aria-label="Order date"><option value="0">All dates</option><option value="1">Today</option><option value="7">Last 7 days</option><option value="30">Last 30 days</option></select>
+   </div>
+   <div id="filters"></div>
+   <button id="unassigned" hidden></button>
+   <div id="rows"></div>
+   <footer><span id="showing"></span><div><button id="prev" class="icon" aria-label="Previous page"><i data-icon="left"></i></button><button id="next" class="icon" aria-label="Next page"><i data-icon="right"></i></button></div></footer>
+  </section>
+  <div class="footnote">Shopify COD orders &nbsp; · &nbsp; Times in IST &nbsp; · &nbsp; Auto-refresh every 30s</div>
+ </main>
+</div>
+<dialog id="drawer" aria-labelledby="title">
+ <div class="dhead"><div><span class="eyebrow" id="kind">WhatsApp conversation</span><h2 id="title"></h2></div><button class="icon" id="close" aria-label="Close conversation"><i data-icon="x"></i></button></div>
+ <div id="info"></div><div id="thread" tabindex="0"></div>
+ <div id="notice" role="alert" hidden></div>
+ <form id="composer"><div id="window"></div><div id="write"><textarea rows="2" maxlength="4096" aria-label="WhatsApp reply" placeholder="Write a WhatsApp reply…" required></textarea><button class="primary" aria-label="Send WhatsApp reply"><i data-icon="send"></i>Send</button></div></form>
+</dialog>
+</body></html>

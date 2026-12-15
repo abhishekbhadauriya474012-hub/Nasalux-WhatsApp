@@ -1,0 +1,28 @@
+{
+  "name": "nasalux-whatsapp",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Nasalux WhatsApp order confirmation and customer support",
+  "type": "module",
+  "engines": {
+    "node": ">=26.0.0"
+  },
+  "scripts": {
+    "build": "tsc",
+    "dev": "node --watch src/server.ts",
+    "start": "node dist/src/server.js",
+    "backup": "node dist/src/scripts/backup.js",
+    "restore": "node dist/src/scripts/restore.js",
+    "test": "npm run build && node --test dist/tests/phase1.test.js dist/tests/phase2.test.js dist/tests/phase3.test.js dist/tests/phase4.test.js dist/tests/phase5.test.js dist/tests/phase6.test.js dist/tests/whatsappStaging.test.js dist/tests/perfRegression.test.js dist/tests/adaptivePolling.test.js dist/tests/shopifyRead.test.js dist/tests/shopifyVisibility.test.js tests/cloudflareQueue.test.mjs"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "nodemailer": "^10.6.6"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.0",
+    "@types/node": "^22.10.0",
+    "@types/nodemailer": "^8.0.2",
+    "typescript": "^5.8.2"
+  }
+}

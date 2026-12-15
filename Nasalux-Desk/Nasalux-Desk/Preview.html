@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en"><head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Nasalux · Order desk</title><meta name="theme-color" content="#101f24"><link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgNDAgNDAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHJlY3Qgd2lkdGg9IjQwIiBoZWlnaHQ9IjQwIiByeD0iMTIiIGZpbGw9IiNhZWYzY2QiLz48cGF0aCBkPSJNOSAyOVYxMWg1TDI2IDIyVjExaDV2MThoLTVMMTQgMTh2MTFaIiBmaWxsPSIjMTAzMzMzIi8+PC9zdmc+Cg==">
+<style>*{box-sizing:border-box} :root{font:14px/1.45 "Segoe UI",system-ui,sans-serif;color:#17292d;background:#f3f6f6;--line:#e2e9e9;--muted:#617477;--jade:#086653;--mint:#aef3cd}
+body,h1,h2,p{margin:0}button,input,select,textarea{font:inherit;color:inherit}button,select{cursor:pointer}button{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:0;background:none;font-weight:550;transition:background .18s,transform .18s,color .18s}button:disabled{opacity:.5;cursor:default}button:active:not(:disabled){transform:scale(.98)}
+:focus-visible{outline:3px solid #45c9a6;outline-offset:2px}[hidden]{display:none!important}svg{width:19px;height:19px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+h1,h2,.brand,strong{letter-spacing:-.04em}h1{font-size:30px;font-weight:660;line-height:1.2}h2{font-size:23px}small{display:block;color:var(--muted);font-size:12px;font-weight:400}input,select,textarea,.icon{padding:11px 13px;border:1px solid #dbe4e4;border-radius:11px;background:white;min-width:0}textarea{resize:vertical;max-height:120px}select{padding-right:8px}
+.brand,.user,.channel,.tools,header,footer,.toolbar,.search,.facts,.dhead,#write,.metric>span,footer div{display:flex;align-items:center;gap:12px}
+.brand{font-size:23px;font-weight:650;color:white}.brand img{width:36px}.eyebrow{font-weight:650;font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}
+#auth{min-height:100dvh;display:grid;grid-template-columns:1.08fr 1fr;background:white}.splash{position:relative;overflow:hidden;isolation:isolate;background:radial-gradient(ellipse at 90% 80%,#095d52,transparent 65%),#0e2527;display:flex;flex-direction:column;justify-content:space-between;padding:7vh 5vw;color:white}.splash small{color:var(--mint);letter-spacing:.15em}.splash h1{font-size:clamp(33px,3.75vw,74px);margin:18px 0 16vh;line-height:1.13}.art{position:absolute;width:55%;max-height:44vh;right:-3%;bottom:0;z-index:-1;animation:float 6s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-8px) rotate(2deg)}}#login{margin:auto;width:min(370px,84%)}#login h2{margin-top:20px;font-size:28px}#login p{color:var(--muted);margin:5px 0 29px}label{display:grid;gap:7px;margin:19px 0;font-weight:550}label input,label select{width:100%;font-weight:400}.primary{background:var(--jade);color:white;border-radius:10px;padding:13px 18px}.primary:hover{background:#104c45}#login .primary{width:100%;margin:6px 0}#loginError,#notice,#warning{color:#9e421b;margin:8px 0}#notice,#warning,#unmatched{padding:10px 15px;background:#fff4df;border-radius:10px;font-size:13px}
+aside{width:214px;position:fixed;inset:0 auto 0 0;background:linear-gradient(170deg,#162e32,#0e1e21);color:#b4c6c8;display:flex;flex-direction:column;padding:29px 16px 20px;z-index:2}aside .brand{padding-left:10px}aside .eyebrow{margin:49px 15px 15px;color:#90a8a9}nav{display:grid;gap:7px}nav button{justify-content:flex-start;gap:13px;border-radius:11px;padding:14px 15px;font-weight:500}nav button:hover,aside .icon:hover{background:#264145}nav button[aria-pressed=true]{color:#103c32;background:var(--mint);font-weight:650}.asideEnd{margin-top:auto}.user,.channel{padding:15px 6px;gap:10px;color:#e9f6f6;font-size:13px}.channel{border-bottom:1px solid #ffffff20;padding-bottom:22px}.channel svg{color:var(--mint);margin:0 7px}aside small{color:#9bb0b4}#initial{width:33px;height:33px;border-radius:50%;display:grid;place-items:center;background:#d8e2eb;color:#18313d}.icon{width:39px;height:39px;display:inline-grid;place-items:center;padding:0;flex-shrink:0}.icon:hover:not(:disabled){background:#edf5f2}aside .icon{border:none;background:none;margin-left:auto;width:30px}
+#page{margin-left:214px;padding:34px clamp(23px,3vw,60px);max-width:1900px}header,footer,.dhead{justify-content:space-between}header{margin-bottom:26px}.eyebrow{margin-bottom:7px}#sync{color:var(--jade);font-size:12px;font-weight:550;white-space:nowrap}#sync:before,.badge:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:currentColor;margin-right:7px}#sync.ok:before{background:#10ae7c;box-shadow:0 0 0 4px #10ae7c19}#sync.warn{color:#b55717}
+#summary{display:grid;gap:14px;grid-template-columns:1.55fr repeat(3,1fr) 1.08fr;margin:22px 0}
+#summary>*{background:white;border-radius:18px;border:1px solid var(--line);padding:19px 17px;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:5px;min-height:144px;box-shadow:0 2px 4px #0a263003;font-weight:540;text-align:left;min-width:0}
+#summary strong{font-size:34px;line-height:1.2;font-weight:640}#summary button:hover{transform:translateY(-3px);box-shadow:0 6px 14px #0a26300a}
+#summary .hero{background:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNjAgMjMwIj4KPGRlZnM+CjxsaW5lYXJHcmFkaWVudCBpZD0iZyIgeDI9IjEiIHkyPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjZWVmZmY3Ii8+PHN0b3Agb2Zmc2V0PSIuNDIiIHN0b3AtY29sb3I9IiM4MGZmZDYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMxMmJjYTciLz48L2xpbmVhckdyYWRpZW50Pgo8bGluZWFyR3JhZGllbnQgaWQ9ImUiPjxzdG9wIHN0b3AtY29sb3I9IiMwOWE2OGEiLz48c3RvcCBvZmZzZXQ9Ii40NSIgc3RvcC1jb2xvcj0iIzE0N2U3NCIvPjxzdG9wIG9mZnNldD0iLjUiIHN0b3AtY29sb3I9IiNiOGZmZGYiLz48c3RvcCBvZmZzZXQ9Ii41NCIgc3RvcC1jb2xvcj0iIzMzZThiOCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzE3YWI5YyIvPjwvbGluZWFyR3JhZGllbnQ+CjxyYWRpYWxHcmFkaWVudCBpZD0iaCI+PHN0b3Agc3RvcC1jb2xvcj0iIzM2ZjFjMSIgc3RvcC1vcGFjaXR5PSIuNCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzEwODQ3ZCIgc3RvcC1vcGFjaXR5PSIwIi8+PC9yYWRpYWxHcmFkaWVudD4KPHBhdHRlcm4gaWQ9ImdyaWQiIHdpZHRoPSI0NCIgaGVpZ2h0PSIyNCIgcGF0dGVyblVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PHBhdGggZD0iTTAgMEw0NCAyNE0wIDI0TDQ0IDAiIHN0cm9rZT0iIzljZmRlNyIgb3BhY2l0eT0iLjIyIiBzdHJva2Utd2lkdGg9Ii43Ii8+PC9wYXR0ZXJuPgo8ZyBpZD0ic2xhYiI+PHBhdGggZD0iTTQ2IDcxVjgyUTQ2IDg4IDU1IDkzTDExNyAxMjdRMTMwIDEzNCAxNDMgMTI3TDIwNSA5M1EyMTQgODggMjE0IDgyVjcxWiIgZmlsbD0idXJsKCNlKSIgc3Ryb2tlPSIjNzJmM2NjIi8+CjxwYXRoIGQ9Ik01NSA2MkwxMTcgMjhRMTMwIDIxIDE0MyAyOEwyMDUgNjJRMjIyIDcxIDIwNSA4MEwxNDMgMTE0UTEzMCAxMjEgMTE3IDExNEw1NSA4MFEzOCA3MSA1NSA2MloiIGZpbGw9InVybCgjZykiIHN0cm9rZT0iI2NhZmZlZCIgc3Ryb2tlLXdpZHRoPSIxLjUiLz4KPHBhdGggZD0iTTYwIDY4TDEyMiAzNFExMzAgMzAgMTM4IDM0TDIwMCA2OCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ3aGl0ZSIgb3BhY2l0eT0iLjU0Ii8+PC9nPjwvZGVmcz4KPGVsbGlwc2UgY3g9IjEzNSIgY3k9IjExOCIgcng9IjEzNCIgcnk9IjExNSIgZmlsbD0idXJsKCNoKSIvPjxwYXRoIGZpbGw9InVybCgjZ3JpZCkiIGQ9Ik0wIDEzMEwxNTcgNDVMMjYwIDEwMVYxOTJMMTMwIDIzMFoiLz4KPGcgdHJhbnNmb3JtPSJyb3RhdGUoLTggMTMwIDExMikiPjx1c2UgaHJlZj0iI3NsYWIiIHk9Ijc3IiBvcGFjaXR5PSIuMzYiLz48dXNlIGhyZWY9IiNzbGFiIiB5PSIzOSIgb3BhY2l0eT0iLjY5Ii8+PHVzZSBocmVmPSIjc2xhYiIvPjxwYXRoIGQ9Im0xMDIgNzAgMjIgMTMgMzctMjQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzBlNzM2OCIgc3Ryb2tlLXdpZHRoPSIxMCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PC9nPgo8ZyBzdHJva2U9IiNhOWZmZTQiIHN0cm9rZS13aWR0aD0iMS40Ij48cGF0aCBkPSJNNTAgNDRoMTRtLTctN3YxNG0xNTMgMTA2aDEzbS02LTZ2MTJNMjEgMTA5aDdtLTMtM3Y3Ii8+PC9nPjwvc3ZnPgo=) 117% 54% / 67% auto no-repeat,linear-gradient(120deg,#103736,#086450);color:white;padding:22px;border:none}.hero small{color:#b4efdc}.metric>span{gap:8px;white-space:nowrap;font-size:13px}.metric svg{width:30px;height:30px;border-radius:10px;padding:6px;background:var(--bg);color:var(--fg)}
+#summary .trend{padding-top:23px}.trend svg{fill:#a9e0ce;stroke:none;width:100%;height:31px}.trend rect:last-child{fill:#08816f}.trend small{display:inline}.trend span{font-size:13px}.trend strong{font-size:24px!important}
+.list{background:white;border:1px solid var(--line);box-shadow:0 5px 18px #17293303;border-radius:19px;overflow:hidden}
+.toolbar{justify-content:space-between;padding:20px 22px 13px;gap:10px}.search{position:relative;flex:1;max-width:365px}.search input{padding-left:40px;width:100%}.search svg{position:absolute;left:13px;color:var(--muted)}.toolbar input,.toolbar select{font-size:13px}
+#filters{display:flex;gap:6px;padding:3px 22px 16px;overflow:auto;scrollbar-width:thin}#filters button,#older,#newer,#resolve{font-size:13px;color:#536369;white-space:nowrap;border-radius:9px;padding:8px 12px}#filters button:hover{background:#f2f6f7}#filters button[aria-pressed=true],#older,#newer,#resolve{background:#def5ec;color:var(--jade)}#unmatched{margin:0 20px 12px}
+.row{display:grid;width:100%;grid-template-columns:1.05fr 1.45fr .95fr 1.06fr 1fr 18px;gap:14px;align-items:center;padding:17px 24px;border-top:1px solid #edf1f1;text-align:left;font-weight:450;font-size:13.5px}
+.row.head{padding-block:12px;background:#f7f9fa;color:#607174;font-size:11px;font-weight:620;letter-spacing:.05em;text-transform:uppercase}
+button.row:hover{background:#f5fbf9}.row>span,.row b,.row small{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;min-width:0}.row b{font-weight:610}.row small{margin-top:4px}.row svg{color:#849498;width:16px}.wa{font-size:13px;color:var(--muted)}.badge{background:var(--bg,#eff2f4);color:var(--fg,#526066);border-radius:30px;font-size:12px;font-weight:600;display:inline-flex;align-items:center;padding:5px 10px}.badge:before{width:6px;height:6px}
+.confirmed{--bg:#dff7ec;--fg:#067253}.waiting{--bg:#fdf1d5;--fg:#885101}.help{--bg:#ffebe5;--fg:#b54126}.review{--bg:#f0ecff;--fg:#6647bb}.resolved{--bg:#e2effb;--fg:#205b87}
+footer{border-top:1px solid var(--line);padding:14px 22px;color:var(--muted);font-size:12px}footer div{gap:7px}footer .icon{width:33px;height:33px;border-radius:8px}.footnote{text-align:center;font-size:12px;color:var(--muted);margin-top:22px}.empty{padding:64px 12px;display:grid;justify-items:center;gap:8px}.empty svg{color:#428f80;width:30px;height:30px}
+body:has(dialog[open]){overflow:hidden}dialog{border:0;padding:0;margin:0 0 0 auto;height:100dvh;max-height:none;width:min(100%,540px);max-width:none;color:inherit}dialog[open]{display:flex;flex-direction:column;animation:slide .18s ease-out}dialog::backdrop{background:#0b20266b;backdrop-filter:blur(3px)}@keyframes slide{from{transform:translateX(8%);opacity:.5}}
+.dhead,#info,#composer{padding:20px 24px}.dhead{border-bottom:1px solid var(--line)}.dhead h2{line-height:1.3;font-size:20px;overflow-wrap:anywhere}.dhead>div{max-height:100px;overflow:auto}
+.facts span:last-child{margin-left:auto;color:var(--muted);font-size:12px}#info{padding-block:15px;overflow:auto;max-height:30dvh;flex-shrink:0}.product{font-weight:590;margin:9px 0 4px;overflow-wrap:anywhere}#info p{font-size:13px;color:#956131;margin:8px 0 0}#resolve{margin-top:10px}
+#thread{overflow:auto;flex:1;background:#eff5f3;padding:20px;scrollbar-width:thin}#thread .bubble{width:fit-content;max-width:86%;padding:11px 15px;margin:0 0 14px;background:white;border-radius:4px 16px 16px 16px;box-shadow:0 1px 2px #1025230d;overflow-wrap:anywhere}.bubble p{white-space:pre-wrap;margin:4px 0}.bubble b{font-size:12px;color:var(--jade)}.bubble small{text-align:right;font-size:11px}#thread .out{margin-left:auto;background:#d2f5df;border-radius:16px 4px 16px 16px}#window{font-size:12px;color:var(--muted)}#write{margin-top:10px}textarea{flex:1}#notice{margin:0;border-radius:0}#older,#newer{background:white;margin:0 auto 14px;display:flex}
+@media(max-width:1190px){#summary{grid-template-columns:1.45fr repeat(3,1fr);gap:10px}#summary .trend{display:none}#summary>*{padding:16px 13px}.row{padding-inline:18px;gap:10px}}
+@media(max-width:980px){aside{width:175px;padding-inline:9px}.brand{font-size:20px}#page{margin-left:175px;padding:25px 18px}.row{grid-template-columns:1fr 1fr .8fr 1fr 14px}.row>span:nth-child(5){display:none}#summary .hero{background-position:138% 55%,center;padding:17px}.metric>span{gap:5px}.metric svg{width:25px;height:25px;padding:4px}#summary small{font-size:11px}}
+@media(max-width:820px){#auth{grid-template-columns:1fr}.splash{display:none}aside{position:static;width:100%;height:64px;flex-direction:row;align-items:center;justify-content:space-between;padding:0 15px}aside .eyebrow,.channel,#initial,.user small{display:none}.asideEnd{margin:0}aside .brand{padding:0}.brand img{width:30px}nav{display:flex;position:fixed;bottom:0;inset-inline:0;padding:9px 8px calc(9px + env(safe-area-inset-bottom));background:#122629;z-index:2;justify-content:space-around;gap:3px}nav button{justify-content:center;flex:1;padding:12px 4px;gap:6px;font-size:13px}#page{margin:0;padding:23px 16px 105px}header{margin-bottom:20px}h1{font-size:25px}.tools{gap:9px}}
+@media(max-width:650px){#summary{grid-template-columns:1fr 1fr;margin:16px 0;gap:9px}#summary>*{min-height:110px;border-radius:15px;gap:3px;padding:13px 15px}#summary strong{font-size:27px}#summary .hero{background-position:124% center,center;padding:14px}.eyebrow{font-size:9px}h1{font-size:22px}#sync{font-size:10px}.tools{gap:6px}.icon{width:34px;height:34px}.row.head{display:none}.row{grid-template-columns:1fr auto;gap:5px 10px;padding:14px 15px}.row>span:first-child{display:flex;gap:7px;align-items:center}.row>span:first-child small{margin:0;font-size:10px}.row>span:nth-child(4){grid-row:1;grid-column:2;text-align:right}.customer{grid-column:1;grid-row:2}.customer small,.row svg{display:none}.row .amount{grid-column:2;grid-row:2;text-align:right;max-width:110px;font-size:12px}.row>span.wa{display:flex;font-size:11px;align-items:center;gap:7px;grid-column:1/-1}.row .wa small{margin:0;font-size:11px}.badge{font-size:11px;padding:4px 8px}.toolbar{padding:13px 12px 9px;gap:6px}.toolbar select,.search input{font-size:12px;padding-block:10px}.toolbar select{max-width:110px;padding-inline:5px}.search input{padding-left:30px;width:100%}.search{min-width:0}.search svg{left:8px;width:16px}#filters{padding:3px 12px 11px;gap:3px}#filters button{padding:7px 9px;font-size:12px}.dhead,#info,#thread,#composer{padding:14px 16px}.footnote{font-size:10px}textarea,#login input{font-size:16px}#composer{padding-bottom:calc(16px + env(safe-area-inset-bottom))}}
+@media(max-width:410px){nav button{flex-direction:column;font-size:11px;padding-block:6px;gap:3px}#page{padding-inline:11px}h1{font-size:20px}.tools{flex-direction:column-reverse;align-items:flex-end}.facts{gap:6px}.facts span:last-child{font-size:10px}.row>span:first-child small{max-width:99px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+#logout{display:none}body:before{content:"PREVIEW   /   SAMPLE DATA ONLY   /   NO MESSAGES SENT";display:block;background:#fff4cc;color:#614710;font-size:11px;font-weight:650;text-align:center;padding:7px;letter-spacing:.02em} @media(min-width:821px){body:before{margin-left:214px}}</style></head>
+<body>
+<main id="auth" hidden><section class="splash">
+<div class="brand"><img src="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgNDAgNDAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHJlY3Qgd2lkdGg9IjQwIiBoZWlnaHQ9IjQwIiByeD0iMTIiIGZpbGw9IiNhZWYzY2QiLz48cGF0aCBkPSJNOSAyOVYxMWg1TDI2IDIyVjExaDV2MThoLTVMMTQgMTh2MTFaIiBmaWxsPSIjMTAzMzMzIi8+PC9zdmc+Cg==" alt="">Nasalux</div>
+<div><small>WHATSAPP &nbsp; / &nbsp; 3937</small><h1>Orders and chats.<br>One shared desk.</h1></div>
+<img src="/layers.svg" class="art" alt=""><small>NASALUX &nbsp; / &nbsp; PRIVATE WORKSPACE</small>
+</section>
+<form id="login">
+<img src="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgNDAgNDAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHJlY3Qgd2lkdGg9IjQwIiBoZWlnaHQ9IjQwIiByeD0iMTIiIGZpbGw9IiNhZWYzY2QiLz48cGF0aCBkPSJNOSAyOVYxMWg1TDI2IDIyVjExaDV2MThoLTVMMTQgMTh2MTFaIiBmaWxsPSIjMTAzMzMzIi8+PC9zdmc+Cg==" width="45" alt=""><h2>Sign in to Nasalux</h2><p>Use your personal access key.</p>
+<label>Account<select name="role" autocomplete="username"><option value="owner">Owner</option><option value="partner">Partner</option></select></label>
+<label>Access key<input type="password" required name="key" placeholder="Paste your access key" autocomplete="current-password" maxlength="80"></label>
+<button class="primary">Sign in <i data-icon="arrow"></i></button><div id="loginError" role="alert"></div>
+</form></main>
+<div id="desk" hidden>
+<aside><div class="brand"><img src="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgNDAgNDAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHJlY3Qgd2lkdGg9IjQwIiBoZWlnaHQ9IjQwIiByeD0iMTIiIGZpbGw9IiNhZWYzY2QiLz48cGF0aCBkPSJNOSAyOVYxMWg1TDI2IDIyVjExaDV2MThoLTVMMTQgMTh2MTFaIiBmaWxsPSIjMTAzMzMzIi8+PC9zdmc+Cg==" alt="">Nasalux</div>
+<p class="eyebrow">Workspace</p>
+<nav><button data-view="orders"><i data-icon="grid"></i>Orders</button><button data-view="inbox"><i data-icon="chat"></i>Inbox</button><button data-view="action"><i data-icon="help"></i>Needs action</button></nav>
+<div class="asideEnd"><div class="channel"><i data-icon="phone"></i><div>WhatsApp<small>Sender · 3937</small></div></div>
+<div class="user"><b id="initial"></b><div><b id="who"></b><small>Nasalux team</small></div><button class="icon" id="logout" title="Sign out" aria-label="Sign out"><i data-icon="exit"></i></button></div></div>
+</aside>
+<main id="page">
+<header><div><div class="eyebrow" id="date"></div><h1 id="heading">Order overview</h1></div>
+<div class="tools"><span id="sync" role="status"></span><button class="icon" id="refresh" aria-label="Refresh orders" title="Refresh orders"><i data-icon="refresh"></i></button></div></header>
+<div id="warning" role="alert" hidden></div>
+<section id="summary" aria-label="Order statistics"></section>
+<section class="list">
+<div class="toolbar"><div class="search"><i data-icon="search"></i><input id="search" aria-label="Search orders" type="search" placeholder="Search order, name or phone"></div>
+<select id="days" aria-label="Order date"><option value="0">All dates</option><option value="1">Today</option><option value="7">Last 7 days</option><option value="30">Last 30 days</option></select></div>
+<div id="filters"></div><button id="unmatched" hidden></button>
+<div id="rows"></div>
+<footer><span id="showing"></span><div><button id="prev" class="icon" aria-label="Previous page"><i data-icon="left"></i></button><button id="next" class="icon" aria-label="Next page"><i data-icon="right"></i></button></div></footer></section>
+<div class="footnote">Shopify COD orders &nbsp; · &nbsp; Times in IST &nbsp; · &nbsp; Auto-refresh every 30s</div></main></div>
+<dialog id="drawer" aria-labelledby="title">
+<div class="dhead"><div><div class="eyebrow" id="kind"></div><h2 id="title"></h2></div><button class="icon" id="close" aria-label="Close conversation"><i data-icon="x"></i></button></div>
+<div id="info"></div><div id="thread" tabindex="0"></div><div id="notice" role="alert" hidden></div>
+<form id="composer"><div id="window"></div><div id="write"><textarea rows="2" maxlength="4096" aria-label="WhatsApp reply" placeholder="Write a WhatsApp reply…" required></textarea><button class="primary" aria-label="Send WhatsApp reply"><i data-icon="send"></i>Simulate</button></div></form>
+</dialog><script>'use strict';
+const el=id=>document.getElementById(id),$=s=>document.querySelector(s);
+const icons={
+ grid:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
+ chat:'M21 11a9 9 0 0 1-13 8l-5 1 1-5a9 9 0 1 1 17-4ZM8 10h8M8 14h5',
+ help:'M4 13v-2a8 8 0 0 1 16 0v6a4 4 0 0 1-4 4h-4M4 11h3v7H5a2 2 0 0 1-2-2v-3q0-2 1-2ZM20 11h-3v7h3q1 0 1-2v-3q0-2-1-2Z',
+ phone:'M21 12a9 9 0 0 1-13 8l-5 1 1-5A9 9 0 1 1 21 12ZM8 8q0 6 8 8l1-2-3-1-1 1-3-3 1-1-1-3Z',
+ exit:'M10 4H4v16h6m-1-8h12m-5-5 5 5-5 5',refresh:'M20 4v6h-6M4 20v-6h6M4 9a8.5 8.5 0 0 1 16 1M20 15a8.5 8.5 0 0 1-16-1',
+ search:'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 6 6',arrow:'M4 12h16m-6-6 6 6-6 6',
+ left:'m14 6-6 6 6 6',right:'m10 6 6 6-6 6',x:'M6 6l12 12M6 18 18 6',send:'m3 4 18 8-18 8 3-8Zm3 8h15',
+ waiting:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM12 7v5l3 2',
+ confirmed:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0Zm-13 0 3 3 5-6'
+};
+const icon=k=>'<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+icons[k]+'"/></svg>';
+document.querySelectorAll('i[data-icon]').forEach(i=>i.outerHTML=icon(i.dataset.icon));
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const when=(n,opts)=>new Date(n).toLocaleString('en-IN',{timeZone:'Asia/Kolkata',...opts});
+const time=n=>when(n,{hour:'2-digit',minute:'2-digit'}),date=n=>when(n,{day:'numeric',month:'short'});
+const stamp=n=>date(n)+' · '+time(n);
+const money=n=>n.toLocaleString('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:2,minimumFractionDigits:0});
+const labels={all:'All orders',confirmed:'Confirmed',waiting:'Awaiting',help:'Need help',review:'Review',resolved:'Resolved',other:'Other'};
+const nice=v=>String(v).toLowerCase().replaceAll('_',' ').replace(/^./,c=>c.toUpperCase());
+const badge=p=>'<span class="badge '+p.bucket+'">'+esc(p.bucket==='other'?(p.state==='AUTOMATION_OFF'?'Not sent':nice(p.state)):labels[p.bucket])+'</span>';
+const show=(id,msg='')=>{el(id).textContent=msg;el(id).hidden=!msg;};
+const login=el('login'),drawer=el('drawer'),thread=el('thread'),input=$('textarea'),send=$('#write button');
+let view='orders',filter='all',offset=0,selected='',logged=false,version=0,chatVersion=0,sending=false,replyAt=0,debounce,account='';
+let older=[],last='',unlinkedPage=0,hasOlder=false;
+function reset(){
+ logged=false;version++;chatVersion++;drawer.close();el('desk').hidden=true;el('auth').hidden=false;
+ for(const id of ['rows','summary','thread','info','title','filters','who','initial','unmatched','showing','sync'])el(id).replaceChildren();
+ el('search').value=input.value=login.elements.key.value='';view='orders';offset=0;filter='all';el('days').value='0';
+ older=[];last='';selected='';clearTimeout(debounce);
+}
+
+const list={"role":"owner","health":{"since":1796713410002,"last_sync":1797318210002,"problem":0,"busy":0,"unmatched":0},"now":1797318210002,"counts":[{"bucket":"confirmed","n":2},{"bucket":"help","n":1},{"bucket":"other","n":1},{"bucket":"review","n":2},{"bucket":"waiting","n":2}],"trend":[{"day":0,"n":1},{"day":3,"n":1},{"day":5,"n":2},{"day":6,"n":4}],"more":false,"rows":[{"id":"ord_0","number":"#1402","customer":"Aditi Sharma","created":1797314610002,"amount":899,"state":"CUSTOMER_SUPPORT","reason":"","attempts":1,"due":null,"replied":1797318200002,"consent":1,"bucket":"help","tail":"0000","activity":1797318200002,"preview":"Can I change my delivery address?","delivery":"READ"},{"id":"ord_1","number":"#1401","customer":"Karan Singh","created":1797311010002,"amount":499,"state":"CONFIRMED","reason":"","attempts":1,"due":null,"replied":0,"consent":1,"bucket":"confirmed","tail":"0001","activity":1797311011002,"preview":"Please confirm your COD order #1401 for the Hair Colour Comb.","delivery":"READ"},{"id":"ord_2","number":"#1400","customer":"Priya Patel","created":1797307410002,"amount":499,"state":"AWAITING_CONFIRMATION","reason":"","attempts":1,"due":null,"replied":0,"consent":1,"bucket":"waiting","tail":"0002","activity":1797307411002,"preview":"Please confirm your COD order #1400 for the Hair Colour Comb.","delivery":"DELIVERED"},{"id":"ord_3","number":"#1399","customer":"Nisha Jain","created":1797305610002,"amount":899,"state":"NEEDS_ACTION","reason":"Missing consent","attempts":0,"due":null,"replied":0,"consent":0,"bucket":"review","tail":"0003","activity":null,"preview":null,"delivery":null},{"id":"ord_4","number":"#1398","customer":"Sunil Rao","created":1797224610002,"amount":499,"state":"CONFIRMED","reason":"","attempts":1,"due":null,"replied":0,"consent":1,"bucket":"confirmed","tail":"0004","activity":1797224611002,"preview":"Please confirm your COD order #1398 for the Hair Colour Comb.","delivery":"READ"},{"id":"ord_5","number":"#1397","customer":"Meera Das","created":1797221010002,"amount":499,"state":"AWAITING_CONFIRMATION","reason":"","attempts":1,"due":null,"replied":0,"consent":1,"bucket":"waiting","tail":"0005","activity":1797221011002,"preview":"Please confirm your COD order #1397 for the Hair Colour Comb.","delivery":"READ"},{"id":"ord_6","number":"#1396","customer":"Jaya Sen","created":1797069810002,"amount":899,"state":"ON_HOLD","reason":"","attempts":0,"due":null,"replied":0,"consent":1,"bucket":"review","tail":"0006","activity":null,"preview":null,"delivery":null},{"id":"ord_7","number":"#1395","customer":"Om Rawat","created":1796839410002,"amount":499,"state":"CANCELLED","reason":"","attempts":0,"due":null,"replied":0,"consent":1,"bucket":"other","tail":"0007","activity":null,"preview":null,"delivery":null}]},details={"ord_0":{"order":{"id":"ord_0","number":"#1402","customer":"Aditi Sharma","created":1797314610002,"amount":899,"state":"CUSTOMER_SUPPORT","reason":"","attempts":1,"due":null,"replied":1797318200002,"consent":1,"bucket":"help","items":[{"title":"Hair Colour Comb","qty":2}],"phone":"+919000000000","handledBy":null,"verified":1,"blocked":0},"messages":[{"seq":1,"kind":"order_confirmation_v1","body":"Please confirm your COD order #1402 for the Hair Colour Comb.","status":"READ","stamp":1797314611002,"actor":"cloud"},{"seq":6,"kind":"in","body":"Need help","status":"RECEIVED","stamp":1797318195002,"actor":"customer"},{"seq":7,"kind":"in","body":"Can I change my delivery address?","status":"RECEIVED","stamp":1797318200002,"actor":"customer"}],"more":false,"disabled":""},"ord_1":{"order":{"id":"ord_1","number":"#1401","customer":"Karan Singh","created":1797311010002,"amount":499,"state":"CONFIRMED","reason":"","attempts":1,"due":null,"replied":0,"consent":1,"bucket":"confirmed","items":[{"title":"Hair Colour Comb","qty":2}],"phone":"+919000000001","handledBy":null,"verified":0,"blocked":0},"messages":[{"seq":2,"kind":"order_confirmation_v1","body":"Please confirm your COD order #1401 for the Hair Colour Comb.","status":"READ","stamp":1797311011002,"actor":"cloud"}],"more":false,"disabled":"Waiting for the customer to message you."},"ord_2":{"order":{"id":"ord_2","number":"#1400","customer":"Priya Patel","created":1797307410002,"amount":499,"state":"AWAITING_CONFIRMATION","reason":"","attempts":1,"due":null,"replied":0,"consent":1,"bucket":"waiting","items":[{"title":"Hair Colour Comb","qty":2}],"phone":"+919000000002","handledBy":null,"verified":0,"blocked":0},"messages":[{"seq":3,"kind":"order_confirmation_v1","body":"Please confirm your COD order #1400 for the Hair Colour Comb.","status":"DELIVERED","stamp":1797307411002,"actor":"cloud"}],"more":false,"disabled":"Waiting for the customer to message you."},"ord_3":{"order":{"id":"ord_3","number":"#1399","customer":"Nisha Jain","created":1797305610002,"amount":899,"state":"NEEDS_ACTION","reason":"Missing consent","attempts":0,"due":null,"replied":0,"consent":0,"bucket":"review","items":[{"title":"Hair Colour Comb","qty":2}],"phone":"+919000000003","handledBy":null,"verified":0,"blocked":0},"messages":[],"more":false,"disabled":"WhatsApp consent missing or withdrawn."},"ord_4":{"order":{"id":"ord_4","number":"#1398","customer":"Sunil Rao","created":1797224610002,"amount":499,"state":"CONFIRMED","reason":"","attempts":1,"due":null,"replied":0,"consent":1,"bucket":"confirmed","items":[{"title":"Hair Colour Comb","qty":2}],"phone":"+919000000004","handledBy":null,"verified":0,"blocked":0},"messages":[{"seq":4,"kind":"order_confirmation_v1","body":"Please confirm your COD order #1398 for the Hair Colour Comb.","status":"READ","stamp":1797224611002,"actor":"cloud"}],"more":false,"disabled":"Waiting for the customer to message you."},"ord_5":{"order":{"id":"ord_5","number":"#1397","customer":"Meera Das","created":1797221010002,"amount":499,"state":"AWAITING_CONFIRMATION","reason":"","attempts":1,"due":null,"replied":0,"consent":1,"bucket":"waiting","items":[{"title":"Hair Colour Comb","qty":2}],"phone":"+919000000005","handledBy":null,"verified":0,"blocked":0},"messages":[{"seq":5,"kind":"order_confirmation_v1","body":"Please confirm your COD order #1397 for the Hair Colour Comb.","status":"READ","stamp":1797221011002,"actor":"cloud"}],"more":false,"disabled":"Waiting for the customer to message you."},"ord_6":{"order":{"id":"ord_6","number":"#1396","customer":"Jaya Sen","created":1797069810002,"amount":899,"state":"ON_HOLD","reason":"","attempts":0,"due":null,"replied":0,"consent":1,"bucket":"review","items":[{"title":"Hair Colour Comb","qty":2}],"phone":"+919000000006","handledBy":null,"verified":0,"blocked":0},"messages":[],"more":false,"disabled":"Waiting for the customer to message you."},"ord_7":{"order":{"id":"ord_7","number":"#1395","customer":"Om Rawat","created":1796839410002,"amount":499,"state":"CANCELLED","reason":"","attempts":0,"due":null,"replied":0,"consent":1,"bucket":"other","items":[{"title":"Hair Colour Comb","qty":2}],"phone":"+919000000007","handledBy":null,"verified":0,"blocked":0},"messages":[],"more":false,"disabled":"Replies unavailable for this order."}};
+async function api(path,body){
+ const params=new URLSearchParams(path.split('?')[1]);
+ if(path.startsWith('orders?')){
+  const view=params.get('view'),filter=params.get('filter'),days=Number(params.get('days')),term=params.get('q').toLowerCase();
+  const floor=days?Math.floor((list.now+19800000)/86400000)*86400000-19800000-(days-1)*86400000:0;
+  const all=list.rows.filter(p=>p.created>=floor);
+  const counts=Object.keys(labels).map(bucket=>({bucket,n:all.filter(p=>p.bucket===bucket).length}));
+  const rows=all.filter(p=>(view==='orders'||(view==='inbox'&&p.activity)||(view==='action'&&['help','review'].includes(p.bucket)))&&(filter==='all'||filter===p.bucket)&&[p.customer,p.number,details[p.id].order.phone].join(' ').toLowerCase().includes(term));
+  return {...list,rows,counts};
+ }
+ if(path.startsWith('order?'))return details[params.get('id')];
+ const item=details[body.id],p=list.rows.find(r=>r.id===body.id);
+ if(path==='case'){
+   p.bucket=item.order.bucket=body.resolve?'resolved':(p.state==='CUSTOMER_SUPPORT'?'help':'review');
+   item.order.handledBy='owner';
+ }else if(path==='reply'&&!item.disabled){
+   item.messages.push({kind:'owner_manual_reply',actor:'owner',body:body.text,stamp:Date.now(),status:'SIMULATED'});
+   p.preview=body.text;p.delivery='SIMULATED';
+ }
+ return {};
+}
+login.onsubmit=async e=>{
+ e.preventDefault();const b=login.querySelector('button');b.disabled=true;show('loginError');
+ try{await api('login',{role:login.elements.role.value,key:login.elements.key.value.trim()});login.elements.key.value='';await load();}
+ catch(e){show('loginError',e.message);}finally{b.disabled=false;}
+};
+el('logout').onclick=async()=>{try{await api('logout',{});reset();}catch(e){show('warning',e.message);}};
+function summary(data){
+ const c=Object.fromEntries(data.counts.map(x=>[x.bucket,x.n]));
+ const total=data.counts.reduce((n,x)=>n+x.n,0);
+ const trend=Array(7).fill(0);data.trend.forEach(x=>trend[x.day]=x.n);
+ const peak=Math.max(1,...trend);
+ const chart=trend.map((n,i)=>{
+   const h=Math.max(2,Math.round(29*n/peak));
+   return '<rect x="'+(i*17)+'" y="'+(30-h)+'" width="11" height="'+h+'" rx="2"><title>'+date(data.now-(6-i)*86400000)+' · '+n+' orders</title></rect>';
+ }).join('');
+ el('summary').innerHTML='<button class="hero" data-filter="all"><span>COD orders</span><strong>'+total+'</strong><small>'+esc(el('days').selectedOptions[0].text)+'</small></button>'+
+ [['confirmed','Confirmed','of orders'],['waiting','Awaiting','Waiting for reply'],['help','Need help','Support requests']].map(([k,title,note])=>
+ '<button class="metric '+k+'" data-filter="'+k+'"><span>'+icon(k)+title+'</span><strong>'+(c[k]||0)+'</strong><small>'+
+ (k==='confirmed'?(total?Math.round((c[k]||0)*100/total):0)+'% ':'')+note+'</small></button>').join('')+
+ '<div class="trend"><span>Last 7 days</span><strong>'+trend.reduce((a,b)=>a+b,0)+' <small>orders</small></strong><svg viewBox="0 0 113 31" role="img" aria-label="Daily orders over seven days">'+chart+'</svg></div>';
+}
+function render(data){
+ account=data.role;el('who').textContent=nice(account);el('initial').textContent=account[0].toUpperCase();
+ el('date').textContent=when(data.now,{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+ el('heading').textContent={orders:'Order overview',inbox:'WhatsApp inbox',action:'Needs action'}[view];
+ document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view===view));
+ const h=data.health,ok=h.since&&!h.problem&&data.now-h.last_sync<180000;
+ el('sync').className=ok?'ok':'warn';el('sync').textContent=!h.since?'Sending off':ok?'Sample '+time(h.last_sync):'Check sync';
+ show('warning',!ok?'Shopify sync or automation needs attention. Last sync '+(h.last_sync?stamp(h.last_sync):'unavailable'):'');
+ el('summary').hidden=view!=='orders';if(view==='orders')summary(data);
+ el('filters').innerHTML=Object.keys(labels).filter(k=>view!=='action'||['all','review','help'].includes(k)).map(k=>
+ '<button data-filter="'+k+'" aria-pressed="'+(k===filter)+'">'+(k==='all'&&view!=='orders'?'All':labels[k])+'</button>').join('');
+ show('unmatched',h.unmatched?h.unmatched+' unmatched messages · Review':'');
+ const chat=view==='inbox';
+ el('rows').innerHTML=data.rows.length?'<div class="row head"><span>Order</span><span>Customer</span><span>'+(chat?'Last message':'Amount')+'</span><span>Status</span><span>'+(chat?'Activity':'WhatsApp')+'</span><span></span></div>'+
+ data.rows.map(p=>'<button class="row" data-id="'+esc(p.id)+'"><span><b>'+esc(p.number)+'</b><small>'+stamp(p.created)+'</small></span>'+
+ '<span class="customer"><b>'+esc(p.customer)+'</b><small>'+(p.tail?'•••• '+esc(p.tail):'No phone')+'</small></span>'+
+ '<span class="amount">'+(chat?esc(p.preview||'—'):money(p.amount))+'</span><span>'+badge(p)+'</span><span class="wa">'+
+ (chat?stamp(p.activity):esc(p.delivery?nice(p.delivery):'Not sent'))+
+ (!chat&&p.attempts>1?'<small>Reminder '+(p.attempts-1)+'</small>':'')+'</span>'+icon('right')+'</button>').join(''):
+ '<div class="empty">'+icon('search')+'<b>'+(view==='action'?'No orders need attention here':'Nothing to show here')+'</b><small>Try another filter or date range.</small></div>';
+ el('showing').textContent=data.rows.length?'Showing '+(offset+1)+'–'+(offset+data.rows.length):'0 results';
+ el('prev').disabled=!offset;el('next').disabled=!data.more;
+}
+async function load(){
+ const n=++version;el('refresh').disabled=true;
+ try{
+   const data=await api('orders?'+new URLSearchParams({view,filter,offset,q:el('search').value,days:el('days').value}));
+   if(n!==version)return;
+   logged=true;el('auth').hidden=true;el('desk').hidden=false;render(data);
+ }catch(e){if(n===version){show(logged?'warning':'loginError',e.message);el('sync').textContent='Offline';el('sync').className='warn';}}
+ finally{if(n===version)el('refresh').disabled=false;}
+}
+function change(next=view,tab='all'){
+ if(next!==view)el('search').value='';
+ view=next;filter=tab;offset=0;load();
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.view)change(b.dataset.view);
+ if(b.dataset.filter)change(view,b.dataset.filter);
+ if(b.dataset.id)openChat(b.dataset.id);
+});
+el('refresh').onclick=()=>load();el('days').onchange=()=>change(view,filter);
+el('search').oninput=()=>{clearTimeout(debounce);debounce=setTimeout(()=>change(view,filter),300);};
+el('next').onclick=()=>{offset+=20;load();};el('prev').onclick=()=>{offset=Math.max(0,offset-20);load();};
+function openChat(id){
+ selected=id;older=[];last='';unlinkedPage=0;input.value='';show('notice');el('composer').hidden=true;
+ el('kind').textContent='WhatsApp conversation';el('title').textContent='Loading…';el('info').replaceChildren();thread.replaceChildren();
+ drawer.showModal();refreshChat();
+}
+el('close').onclick=()=>drawer.close();
+drawer.onclose=()=>{selected='';input.value='';chatVersion++;};
+el('unmatched').onclick=()=>openChat('unassigned');
+async function refreshChat(earlier=false){
+ const id=selected,n=++chatVersion;if(!id)return;
+ try{
+   if(id==='unassigned'){
+     const page=await api('unassigned?offset='+unlinkedPage);if(n!==chatVersion)return;
+     el('title').textContent='Unmatched replies';el('kind').textContent='Review the phone before responding';
+     thread.innerHTML=page.rows.map(m=>'<div class="bubble"><b>'+esc(m.actor)+'</b><p>'+esc(m.body)+'</p><small>'+stamp(m.stamp)+'</small></div>').join('')+
+       (unlinkedPage?'<button id="newer">Newer</button>':'')+(page.more?'<button id="older">Older</button>':'');
+     if(el('older'))el('older').onclick=()=>{unlinkedPage+=40;refreshChat();};
+     if(el('newer'))el('newer').onclick=()=>{unlinkedPage-=40;refreshChat();};return;
+   }
+   const params=new URLSearchParams({id});
+   if(earlier&&older.length){params.set('before',older[0].stamp);params.set('cursor',older[0].seq);}
+   const data=await api('order?'+params);if(n!==chatVersion)return;
+   const p=data.order;replyAt=p.replied;
+   el('title').textContent=p.number+' · '+p.customer;
+   const line=p.items.map(i=>esc(i.title||i.name)+' × '+esc(i.qty??i.quantity??1)).join(', ');
+   el('info').innerHTML='<div class="facts">'+badge(p)+'<b>'+money(p.amount)+'</b><span>'+stamp(p.created)+'</span></div>'+
+    '<div class="product">'+line+'</div><small>'+esc(p.phone||'No phone')+' &nbsp; · &nbsp; Consent '+(p.consent?'Yes':'No')+' &nbsp; · &nbsp; '+Math.max(0,p.attempts-1)+'/2 reminders</small>'+
+    (p.reason?'<p>'+esc(p.reason)+'</p>':'')+
+    (p.due&&p.bucket==='waiting'?'<p>Next check · '+stamp(p.due)+'</p>':'')+
+    (['help','review','resolved'].includes(p.bucket)?'<button id="resolve">'+(p.bucket==='resolved'?'Reopen · handled by '+esc(p.handledBy):'Mark handled')+'</button>':'');
+   if(el('resolve'))el('resolve').onclick=async()=>{
+     try{await api('case',{id,resolve:p.bucket!=='resolved',replied:p.replied});if(selected===id)refreshChat();load();}
+     catch(e){if(id===selected)show('notice',e.message);}
+   };
+   const atEnd=thread.scrollHeight-thread.scrollTop-thread.clientHeight<60,oldH=thread.scrollHeight;
+   if(earlier){older=data.messages.concat(older);hasOlder=data.more;}
+   else if(older.length>=60&&data.messages.some(m=>m.seq===older.at(-1)?.seq)){
+     const ids=new Set(data.messages.map(m=>m.seq));older=older.filter(m=>!ids.has(m.seq)).concat(data.messages);
+   }else{older=data.messages;hasOlder=data.more;}
+   const rendered=(hasOlder?'<button id="older">Load earlier messages</button>':'')+older.map(m=>{
+     const inbound=m.kind==='in',actor=inbound?'Customer':(['partner','owner'].includes(m.actor)?nice(m.actor):m.kind==='owner_manual_reply'?'Team':'Nasalux');
+     return '<div class="bubble '+(inbound?'':'out')+'"><b>'+actor+'</b><p>'+esc(m.body)+'</p><small>'+stamp(m.stamp)+(inbound?'':' · '+esc(nice(m.status)))+'</small></div>';
+   }).join('');
+   if(rendered!==last||!thread.childElementCount){
+     const fresh=!last;last=rendered;thread.innerHTML=rendered||'<div class="empty">'+icon('chat')+'<b>No messages yet</b></div>';
+     if(el('older'))el('older').onclick=()=>refreshChat(true);
+     if(earlier)thread.scrollTop+=thread.scrollHeight-oldH;
+     else if(fresh||atEnd)thread.scrollTop=thread.scrollHeight;
+   }
+   el('composer').hidden=false;el('write').hidden=!!data.disabled;
+   el('window').textContent=data.disabled||'Simulate as '+nice(account)+' · Window closes '+stamp(replyAt+86400000);
+   send.disabled=!!data.disabled||sending;
+ }catch(e){if(n===chatVersion){show('notice',e.message);send.disabled=true;}}
+}
+el('composer').onsubmit=async e=>{
+ e.preventDefault();const id=selected,text=input.value.trim();
+ if(!text||sending||send.disabled||!id||el('write').hidden)return;
+ sending=true;send.disabled=true;input.readOnly=true;show('notice');
+ try{await api('reply',{id,text,replied:replyAt,requestId:'demo'});
+   if(id===selected){input.value='';thread.scrollTop=thread.scrollHeight;}
+ }catch(e){if(id===selected)show('notice',e.message+' Check the chat before retrying.');}
+ finally{sending=false;input.readOnly=false;if(selected)refreshChat();if(logged)load();}
+};
+const visible=()=>logged&&!document.hidden;
+setInterval(()=>{if(visible()&&!el('refresh').disabled)load();},30000);
+setInterval(()=>{if(visible()&&selected&&!sending&&selected!=='unassigned')refreshChat();},10000);
+document.addEventListener('visibilitychange',()=>{if(visible()){load();if(selected)refreshChat();}});
+window.addEventListener('pageshow',e=>{if(e.persisted){reset();load();}});
+load();
+</script></body></html>

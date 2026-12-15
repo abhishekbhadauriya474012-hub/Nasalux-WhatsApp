@@ -1,0 +1,87 @@
+# Environment & secret configuration files
+.env
+.env.*
+!.env.example
+!.env.*.example
+*.env
+settings.env
+cloudflare.env
+.dev.vars
+.dev.vars.*
+
+# Credentials, encrypted vaults, keys & runtime tokens
+*.dpapi
+*.key
+*.pem
+*.pfx
+*.p12
+*.crt
+*.cer
+secrets/
+credentials/
+*secret*.json
+*credential*.json
+callback-url.txt
+cloud-owner.lock
+.needs-login
+
+# Databases & SQLite state
+*.db
+*.db-wal
+*.db-shm
+*.db-journal
+*.sqlite
+*.sqlite3
+*.sqlite-*
+
+# Local runtime data, customer chats, alerts, mailbox & backups
+data/
+backups/
+mailbox/
+
+# Dependencies, TypeScript build & Cloudflare Wrangler state
+node_modules/
+dist/
+coverage/
+.cache/
+.wrangler/
+**/.wrangler/
+
+# Logs & temporary files
+logs/
+*.log
+npm-debug.log*
+tmp/
+temp/
+*.tmp
+*.bak
+*~
+.DS_Store
+Thumbs.db
+
+# Archives & generated bundles
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.7z
+
+# Screenshots & static binary handoffs (exclude potential PII captures)
+docs/dashboard-preview/
+docs/*.pdf
+*.png
+*.jpg
+*.jpeg
+*.webp
+
+# AI agent state & local IDE settings
+.gemini/
+.agents/
+.claude/
+.codex/
+.cursor/
+.vscode/
+.idea/
+
+# Unrelated research scratch
+nasalux-product-research/

@@ -1,0 +1,10 @@
+# Caddy HTTPS Reverse Proxy Example for Nasalux WhatsApp
+# Replace orders.nasalux.store with your actual domain pointing to this server.
+# Caddy automatically provisions and renews Let's Encrypt TLS certificates.
+
+orders.nasalux.store {
+  encode gzip
+
+  # Preserve X-Forwarded-For and X-Forwarded-Proto (requires TRUST_PROXY=true in .env)
+  reverse_proxy 127.0.0.1:3000
+}

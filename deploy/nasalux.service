@@ -1,0 +1,21 @@
+[Unit]
+Description=Nasalux WhatsApp Order Confirmation Server
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=nasalux
+Group=nasalux
+WorkingDirectory=/opt/nasalux-whatsapp
+Environment=NODE_ENV=production
+Environment=NASALUX_MODE=live
+EnvironmentFile=/opt/nasalux-whatsapp/.env
+ExecStart=/usr/bin/node /opt/nasalux-whatsapp/dist/src/server.js
+Restart=always
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
